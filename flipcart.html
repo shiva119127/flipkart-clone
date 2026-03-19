@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flipkart Clone Layout</title>
+    <style>
+      * {
+        margin: 0;
+        /* box-sizing: border-box; Added for better layout control */
+      }
+      body {
+        background-color: lightgrey;
+      }
+      .logo {
+        padding-top: 10px;
+        margin-left: -30px;
+      }
+      header {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background-color: white;
+        z-index: 100;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .content-area {
+        /* The gray background should start after the header and wrap all main content */
+        background-color: rgba(128, 128, 128, 0.292);
+        /* padding-bottom: 50px; */
+      }
+      section {
+        display: flex;
+        justify-content: space-around;
+        background-color: white;
+        margin-top: 7px;
+        text-align: center;
+        padding: 12px 60px 12px 40px;
+        font-weight: bold;
+        font-size: 15px;
+        margin-left: 7px;
+        margin-right: 7px;
+      }
+      section img {
+        height: 50px;
+      }
+      article {
+        display: flex;
+        flex-wrap: nowrap;
+        margin-top: 15px;
+        background-color: white;
+        cursor: pointer;
+        overflow-x: auto;
+        margin-left: 7px; /* Align banner margins */
+        margin-right: 7px;
+      }
+      article img {
+        flex-shrink: 0;
+        width: 100%;
+        max-width: unset;
+        height: 270px;
+        object-fit: cover;
+      }
+
+      .deals-container {
+        display: flex;
+        margin-top: 15px;
+        margin-left: 7px;
+        margin-right: 7px;
+        gap: 7px;
+      }
+
+      .main1 {
+        flex-grow: 1;
+        background-color: white;
+        padding: 10px 15px;
+        padding-bottom: 20px;
+        margin: 0;
+        /* max-width: calc(100% - 257px); */
+      }
+
+      .all_phone {
+        display: flex;
+        padding-top: 20px;
+        gap: 30px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+      }
+
+      /* Style for individual phone cards */
+      .phone1,
+      .phone2,
+      .phone3,
+      .phone4,
+      .phone5 {
+        /* Added .phone5 style */
+        flex-shrink: 0;
+        width: 150px;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #eee;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .phoneheader img {
+        height: 150px;
+        object-fit: contain;
+      }
+
+      .phonefooter p {
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .phonefooter span {
+        color: #388e3c;
+        font-weight: bold;
+      }
+
+      /* Ad Banner Style */
+      .ad-banner {
+        width: 250px;
+        height: 380px;
+        margin: 0;
+      }
+      .ad-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* --- CORRECTIONS FOR M2 GRID --- */
+      .m2 {
+        margin-top: 15px; /* Space from the section above */
+        margin-left: 7px;
+        margin-right: 7px;
+      }
+
+      .row {
+        display: grid;
+        /* Changed to 1fr 1fr 1fr for equal column distribution */
+        grid-template-columns: 4fr 4fr 4fr;
+        gap: 7px; /* Space between the images */
+        margin-bottom: 7px;
+      }
+
+      /* Target the divs inside .row which contain the images */
+      .row > div {
+        background-color: white;
+        padding: 10px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .row img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .allproduct {
+        display: flex;
+        padding: 10px;
+        justify-content: space-around;
+      }
+      .allappliances {
+        background-color: white;
+        margin-top: 15px;
+        margin-left: 7px;
+        margin-right: 7px;
+      }
+      .imgheader img {
+        height: 137px;
+      }
+      .allappliances h2 {
+        padding: 10px;
+      }
+      .rows1 img {
+        width: 480px;
+      }
+      .rows1 {
+        display: flex;
+        gap: 10px;
+      }
+      .cards {
+        background-color: white;
+        margin-top: 10px;
+        margin-left: 7px;
+        margin-right: 7px;
+      }
+      .allfashion{
+        display: grid;
+        grid-template-columns: 6fr 6fr;
+        text-align: center;
+      }
+      .topdeals h2{
+        padding-top: 5px;
+        margin-left: 20px;
+      }
+      .topdeals{
+        margin-top: 10px;
+        margin-left: 7px;
+        background-color: white;
+        width: 480px;
+        
+      }
+      .imagfooter{
+        text-align: center;
+      }
+      .imaghead img{
+        padding: 10px;
+        height: 200px;
+        text-align: center;
+      }
+      .imgheader{
+        margin-left: 10px;
+      }
+      .fashiondeal{
+        display: flex;
+      }
+      .p1,.p2,.p3,.p4{
+        border: 1px solid rgb(225, 214, 214);
+        border-radius: 7px;
+        width: 190px;
+        margin-left: 20px;
+        margin-top: 20px;
+        margin-bottom: 10px;
+
+      }
+      .banner{
+        display: flex;
+        margin-left: 7px;
+        margin-right: 7px;
+        margin-top: 15px;
+      }
+      .banner div img{
+        width: 100%;
+
+      }
+      .recently{
+        background-color: white;
+        margin-left: 7px;
+        
+        margin-right: 7px;
+      }
+      .recent{
+        display: flex;
+      }
+      .recently h2{
+        padding: 5px;
+      }
+      footer{
+        background-color: black;
+        color:white;
+        margin-top: 10px;
+        height:100px;
+       }
+       .footer-1{
+        padding-top: 10px;
+          background-color: black;
+          color:white;
+          height:300px;
+          display:flex;
+       }
+       .footer-2{
+          background-color: black;
+          color:white;
+          display:flex;
+       }
+       .row-a{
+        display:grid;
+        grid-template-columns:3fr 3fr 3fr 3fr;
+        margin-left:20px;
+       }
+      .row-b{
+        display:grid;
+        grid-template-columns:6fr 6fr;
+        margin-left:50px;
+       }
+       .footer{
+        display:flex;
+        
+       }
+      .bi-facebook{
+        color:gray;
+      }
+      .bi-youtube{
+        padding-left:10px;
+        color:gray;
+      }
+      .bi-twitter{
+        padding-left:10px;
+        color:gray;
+      }
+      .bi-instagram{
+        padding-left:10px;
+        color:gray;
+      }
+      h4{
+        color:gray;
+      }
+      b{
+        color:rgb(0, 81, 241)
+      }
+      .points{
+        line-height:20px;
+        cursor:pointer;
+      }
+      .social{
+        line-height:20px;
+        cursor:pointer;
+      }
+      
+    </style>
+  </head>
+  <body bgcolor="lightgrey">
+    <header>
+      <div class="logo">
+        <img
+          src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/fkheaderlogo_exploreplus-44005d.svg"
+          alt="Flipkart Logo"
+        />
+      </div>
+      <div>
+        <input
+          type="text"
+          placeholder="Search for products"
+          style="
+            width: 800px;
+            height: 30px;
+            padding: 0 15px;
+            border: none;
+            border-radius: 2px;
+            background-color: #f0f5ff;
+          "
+        />
+      </div>
+      <div>
+        <button
+          style="border: unset; background-color: white; font-size: 18px;"
+        >
+          Login
+        </button>
+      </div>
+      <div>
+        <button
+          style="border: unset; background-color: white; font-size: 18px;"
+        >
+          Cart
+        </button>
+      </div>
+      <div>
+        <button
+          style="border: unset; background-color: white; font-size: 18px;"
+        >
+          Become a Seller
+        </button>
+      </div>
+      <div>
+        <button
+          style="border: unset; background-color: white; font-size: 18px;"
+        >
+          ...
+        </button>
+      </div>
+    </header>
+
+    <div class="content-area">
+      <section>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/3dbe4c89fbf0003d.png?q=100"
+            class="icons"
+          />
+          <p>Minutes</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/cd6aca4f61e8ea95.png?q=100"
+            class="icons"
+          />
+          <p>Mobiles & Tablets</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/9c64dfa667885ca9.png?q=100"
+            class="icons"
+          />
+          <p>TVs & Appliances</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/4d6b13d5a0e0724a.png?q=100"
+            class="icons"
+          />
+          <p>Electronics</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/ec2982e5564fe07c.png?q=100"
+            class="icons"
+          />
+          <p>Fashion</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/febcb9896245caf4.png?q=100"
+            class="icons"
+          />
+          <p>Home & Kitchen</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/3d7144345bbcf2e4.png?q=100"
+            class="icons"
+          />
+          <p>Beauty & Toys</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/cddd92e134ba3ea9.png?q=100"
+            class="icons"
+          />
+          <p>Furniture</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/d9eea6cd0e7b68bb.png?q=100"
+            class="icons"
+          />
+          <p>Flight Bookings</p>
+        </div>
+        <div>
+          <img
+            src="https://rukminim2.flixcart.com/fk-p-flap/128/128/image/2ebb95ec20eae8f1.png?q=100"
+            class="icons"
+          />
+          <p>Grocery</p>
+        </div>
+      </section>
+
+      <article>
+        <img
+          src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/eee9bebbcf13c4ac.jpg?q=60"
+          alt="Banner 1"
+        />
+        <img
+          src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/02cd5eda98fe68a7.jpg?q=60"
+          alt="Banner 2"
+        />
+        <img
+          src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/eee9bebbcf13c4ac.jpg?q=60"
+          alt="Banner 3"
+        />
+        <img
+          src="https://rukminim1.flixcart.com/fk-p-flap/3240/540/image/02cd5eda98fe68a7.jpg?q=60"
+          alt="Banner 4"
+        />
+      </article>
+
+      <div class="deals-container">
+        <div class="main1">
+          <h2>Big deals on smart phones</h2>
+          <div class="all_phone">
+            <div class="phone1">
+              <div class="phoneheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/mobile/y/w/k/-original-imahfvpcn3j8qwzk.jpeg?q=60"
+                  alt="Moto Edge"
+                />
+              </div>
+              <div class="phonefooter">
+                <p>moto edge 60 pro 5G</p>
+                <div><span>from 14,999/-</span></div>
+              </div>
+            </div>
+            <div class="phone2">
+              <div class="phoneheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/mobile/r/4/p/-original-imahf47e6gzt3ggw.jpeg?q=60"
+                  alt="Realme P4"
+                />
+              </div>
+              <div class="phonefooter">
+                <p>realme p4 5g</p>
+                <div><span>from 14,999</span></div>
+              </div>
+            </div>
+            <div class="phone3">
+              <div class="phoneheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/mobile/f/k/e/-original-imahbfd4zqn9zazz.jpeg?q=60"
+                  alt="Oppo K13"
+                />
+              </div>
+              <div class="phonefooter">
+                <p>oppo k13</p>
+                <div><span>from 14,999</span></div>
+              </div>
+            </div>
+            <div class="phone4">
+              <div class="phoneheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/mobile/h/q/k/-original-imahfw4vamrf5xhf.jpeg?q=60"
+                  alt="Moto G96"
+                />
+              </div>
+              <div class="phonefooter">
+                <p>moto g96 5g</p>
+                <div><span>just 18,999</span></div>
+              </div>
+            </div>
+            <div class="phone5">
+              <div class="phoneheader">
+                <img
+                  src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/f/k/e/-original-imahbfd4zqn9zazz.jpeg?q=60"
+                  alt="Realme Next"
+                />
+              </div>
+              <div class="phonefooter">
+                <p>Realme Next 5G</p>
+                <div><span>from 19,999</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-banner">
+          <img
+            src="https://rukminim1.flixcart.com/fk-p-flap/1060/1620/image/2e98eeb35f45a58e.jpeg?q=60"
+            alt="Ad Banner"
+          />
+        </div>
+      </div>
+
+      <div class="m2">
+        <div class="row">
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/c5d0453a8ad30643.jpg?q=60"
+              alt="Grid Image 1"
+            />
+          </div>
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/58d6d6db07978e56.jpg?q=60"
+              alt="Grid Image 2"
+            />
+          </div>
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/a62ef5d49f9735da.jpg?q=60"
+              alt="Grid Image 3"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/d81749f2b7369dfd.jpg?q=60"
+              alt="Grid Image 4"
+            />
+          </div>
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/7f568f957d69c47e.jpg?q=60"
+              alt="Grid Image 5"
+            />
+          </div>
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/c0381ba1a743d06f.jpg?q=60"
+              alt="Grid Image 6"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="appliances">
+        <div class="allappliances">
+          <h2>Top deals on Appliances</h2>
+          <div class="allproduct">
+            <div class="product1">
+              <div class="imgheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/television/t/w/t/-original-imahfugqyvv6ktc6.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imgfooter">
+                <p>premium TVs</p>
+                <div>
+                  <strong>from 15,499/-</strong>
+                </div>
+              </div>
+            </div>
+            <div class="product2">
+              <div class="imgheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/refrigerator-new/j/j/m/-original-imagyr7grwumjyve.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imgfooter">
+                <p>best seeling fridge</p>
+                <div>
+                  <strong>from 9,990/-</strong>
+                </div>
+              </div>
+            </div>
+            <div class="product3">
+              <div class="imgheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/washing-machine-new/r/b/m/-original-imah2tx7cyakc7p8.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imgfooter">
+                <p>trending deal</p>
+                <div>
+                  <strong>shop now!</strong>
+                </div>
+              </div>
+            </div>
+            <div class="product4">
+              <div class="imgheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/mixer-grinder-juicer/i/0/m/-original-imaghy69gbrjwkvz.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imgfooter">
+                <p>kitchen essentials</p>
+                <strong>Buy Now!</strong>
+              </div>
+            </div>
+            <div class="product5">
+              <div class="imgheader">
+                <img
+                  src="https://rukminim1.flixcart.com/image/240/240/xif0q/water-purifier/q/d/w/m2-needs-no-service-for-2-years-10-stage-filtration-native-by-original-imah2usukstmh2ru.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imgfooter">
+                <p>Ship Now!</p>
+                <strong>from 1,249/-</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cards">
+        <div class="rows1">
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/1851521e1446cb04.jpg?q=60"
+              alt=""
+            />
+          </div>
+          <div class="rows">
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/7fd6c110d38e5900.jpg?q=60"
+              alt=""
+            />
+          </div>
+          <div>
+            <img
+              src="https://rukminim1.flixcart.com/fk-p-flap/1040/560/image/54b27b91e1b00449.jpg?q=60"
+              alt=""
+            />
+          </div>
+        </div>
+      </div>
+      <div class="fashiondeal">
+        <div class="topdeals">
+          <h2>Best Value Deals on Fashion</h2>
+          <div class="allfashion">
+            <div class="p1">
+              <div class="imaghead">
+                <img
+                  src="https://rukminim1.flixcart.com/image/420/420/xif0q/shoe/q/w/y/6-rng-854-grey-40-bruton-grey-original-imahbhzs8zgnexrz.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imagfooter">
+                <p>mens sports shoe</p>
+                <strong>min 70% off</strong>
+              </div>
+            </div>
+            <div class="p2">
+              <div class="imaghead">
+                <img
+                  src="https://rukminim1.flixcart.com/image/420/420/xif0q/shoe/l/f/y/10-trm2542-10-0-trm-black-original-imahf438dpg2w8y7.jpeg?q=60"alt=""/>
+              </div>
+              <div class="imagfooter">
+                <p>mens casual shoe</p>
+                <strong>min.70% off</strong>
+              </div>
+            </div>
+            <div class="p3">
+              <div class="imaghead">
+                <img src="https://rukminim1.flixcart.com/image/420/420/kchzhjk0/slipper-flip-flop/o/z/w/10-baba011-jasvi-black-original-imafthwfbfapsmjk.jpeg?q=60" alt="">
+              </div>
+              <div class="imagfooter">
+                <p>mens slipper flip flop</p>
+                <strong>min 70% off</strong>
+              </div>
+
+            </div>
+            <div class="p4">
+              <div class="imaghead">
+                <img src="https://rukminim1.flixcart.com/image/420/420/xif0q/watch/n/o/n/1-sra1193-leathertone-men-women-original-imahfyu9jmygfay4.jpeg?q=60" alt="">
+              </div>
+              <div class="imagfooter">
+                <p>wrist watches</p>
+                <strong>min.90% off</strong>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="topdeals">
+          <h2>Best Value Deals on Fashion</h2>
+          <div class="allfashion">
+            <div class="p1">
+              <div class="imaghead">
+                <img
+                  src="https://rukminim1.flixcart.com/image/420/420/xif0q/shoe/q/w/y/6-rng-854-grey-40-bruton-grey-original-imahbhzs8zgnexrz.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imagfooter">
+                <p>mens sports shoe</p>
+                <strong>min 70% off</strong>
+              </div>
+            </div>
+            <div class="p2">
+              <div class="imaghead">
+                <img
+                  src="https://rukminim1.flixcart.com/image/420/420/xif0q/shoe/l/f/y/10-trm2542-10-0-trm-black-original-imahf438dpg2w8y7.jpeg?q=60"alt=""/>
+              </div>
+              <div class="imagfooter">
+                <p>mens casual shoe</p>
+                <strong>min.70% off</strong>
+              </div>
+            </div>
+            <div class="p3">
+              <div class="imaghead">
+                <img src="https://rukminim1.flixcart.com/image/420/420/kchzhjk0/slipper-flip-flop/o/z/w/10-baba011-jasvi-black-original-imafthwfbfapsmjk.jpeg?q=60" alt="">
+              </div>
+              <div class="imagfooter">
+                <p>mens slipper flip flop</p>
+                <strong>min 70% off</strong>
+              </div>
+
+            </div>
+            <div class="p4">
+              <div class="imaghead">
+                <img src="https://rukminim1.flixcart.com/image/420/420/xif0q/watch/n/o/n/1-sra1193-leathertone-men-women-original-imahfyu9jmygfay4.jpeg?q=60" alt="">
+              </div>
+              <div class="imagfooter">
+                <p>wrist watches</p>
+                <strong>min.90% off</strong>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="topdeals">
+          <h2>Best Value Deals on Fashion</h2>
+          <div class="allfashion">
+            <div class="p1">
+              <div class="imaghead">
+                <img
+                  src="https://rukminim1.flixcart.com/image/420/420/xif0q/shoe/q/w/y/6-rng-854-grey-40-bruton-grey-original-imahbhzs8zgnexrz.jpeg?q=60"
+                  alt=""
+                />
+              </div>
+              <div class="imagfooter">
+                <p>mens sports shoe</p>
+                <strong>min 70% off</strong>
+              </div>
+            </div>
+            <div class="p2">
+              <div class="imaghead">
+                <img
+                  src="https://rukminim1.flixcart.com/image/420/420/xif0q/shoe/l/f/y/10-trm2542-10-0-trm-black-original-imahf438dpg2w8y7.jpeg?q=60"alt=""/>
+              </div>
+              <div class="imagfooter">
+                <p>mens casual shoe</p>
+                <strong>min.70% off</strong>
+              </div>
+            </div>
+            <div class="p3">
+              <div class="imaghead">
+                <img src="https://rukminim1.flixcart.com/image/420/420/kchzhjk0/slipper-flip-flop/o/z/w/10-baba011-jasvi-black-original-imafthwfbfapsmjk.jpeg?q=60" alt="">
+              </div>
+              <div class="imagfooter">
+                <p>mens slipper flip flop</p>
+                <strong>min 70% off</strong>
+              </div>
+
+            </div>
+            <div class="p4">
+              <div class="imaghead">
+                <img src="https://rukminim1.flixcart.com/image/420/420/xif0q/watch/n/o/n/1-sra1193-leathertone-men-women-original-imahfyu9jmygfay4.jpeg?q=60" alt="">
+              </div>
+              <div class="imagfooter">
+                <p>wrist watches</p>
+                <strong>min.90% off</strong>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      <div class="banner">
+        <div>
+          <img src="https://rukminim1.flixcart.com/fk-p-flap/1600/660/image/6cca15fac5686b58.jpg?q=60" alt="">
+        </div>
+        <div>
+          <img src="https://rukminim1.flixcart.com/fk-p-flap/1600/660/image/9d7be999ebabda9f.jpg?q=60" alt="">
+        </div>
+        <div>
+          <img src="https://rukminim1.flixcart.com/fk-p-flap/1600/660/image/e48054bf0b262bc1.jpg?q=60" alt="">
+        </div>
+
+      </div>
+      <div class="recently">
+        <h2>Recently Viewed</h2>
+        <div class="recent">
+          <div class="p1">
+            <div class="imaghead">
+            <img src="https://img.fkcdn.com/image/xif0q/mobile/c/a/c/-original-imahgfmzyngtefda.jpeg" alt="">
+          </div>
+          <div class="imagfooter">
+            <p>galaxy s25</p>
+            <strong>89990</strong>
+
+          </div>
+
+          </div>
+          <div class="p2">
+            <div class="imaghead">
+            <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/mobile/l/x/1/-original-imahdv5ttyhhyhg9.jpeg?q=60" alt="">
+          </div>
+          <div class="imagfooter">
+            <p>motorola 5g</p>
+            <strong>upto 75% off</strong>
+
+          </div>
+
+          </div>
+          
+          
+
+        </div>
+
+
+
+
+      </div>
+      <footer>
+        <div class="footer-1">
+          <div class="row-a">
+          <div class="points">
+            <h4>ABOUT</h4>
+            <span>Contact Us</span><br>
+            <span>About Us</span><br>
+            <span>Careers</span><br>
+            <span>Flipkart Stories</span><br>
+            <span>Press</span><br>
+            <span>Corporate Info</span>
+          </div>
+          <div class="points">
+            <h4>GROUP COMPANIES</h4>
+            <span>Myntra</span><br>
+            <span>Cleartip</span><br>
+            <span>Shopsy</span><br>
+          </div>
+          <div class="points">
+            <h4>HELP</h4>
+            <span>Payments</span><br>
+            <span>Shipping</span><br>
+            <span>Cancellation <br>&  Return</span><br>
+            <span>FAQ</span>
+          </div>
+          <div class="points">
+            <h4>CONSUMER POLICY</h4>
+            <span>Cancellation &  Returns</span><br>
+            <span>Terms Of Use</span><br>
+            <span>Security</span><br>
+            <span>Privacy</span><br>
+            <span>Sitemap</span><br>
+            <span>Grievance Redressal</span><br>
+            <span>EPR Compliance</span>
+          </div>
+        </div>
+        <div class="row-b">
+                <div class="social">
+                  <h4>Mail Us :</h4>
+                  <span>Flipkart Internet Private Limited,</span><br>
+                  <span>Buildings Alyssa, Begonia&</span><br>
+                  <span>Clove Embassy Tech Village,</span><br>
+                  <span>Outer Ring Road, Devarabeesanahalli Village,</span><br>
+                  <span>Bengaluru , 560103</span><br>
+                  <span>Karnataka, India</span><br>
+                  <h4>Social :</h4>
+                  <span class="bi bi-facebook"></span>
+                  <span class="bi bi-youtube"></span>
+                  <span class="bi bi-twitter"></span>
+                  <span class="bi bi-instagram"></span>
+                </div>
+            </div>
+            <div>
+              <h4>Registered Office Address :</h4>
+              <div class="points">
+                <span>Flipkart Internet Private Limited,</span><br>
+                <span>Buildings Alyssa , Begonia &</span><br>
+                <span>Clove Embassy Tech Village,</span><br>
+                <span>Outer Ring Road, Devarabeesanahalli Village,</span><br>
+                <span>Bengaluru , 560103</span><br>
+                <span>Karnataka, India</span><br>
+                <span>CIN : U51109KA2012PTCO66107</span><br>
+                <span>Telephone: <b>044-45614700/044-67415800</b></span>
+              </div>
+            </div>
+    </footer>
+    </div>
+  </body>
+</html>
